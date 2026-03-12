@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天你吃饼了吗？🥞</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFE0B2 50%, #FFCC80 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 背景饼干装饰 */
+        body::before {
+            content: '🍪';
+            position: fixed;
+            top: 10%;
+            left: 5%;
+            font-size: 3em;
+            opacity: 0.06;
+            animation: float1 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '🥞';
+            position: fixed;
+            bottom: 15%;
+            right: 8%;
+            font-size: 4em;
+            opacity: 0.06;
+            animation: float2 10s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        /* 更多背景装饰元素 */
+        .bg-decoration {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.05;
+        }
+
+        .bg-decoration:nth-child(1) {
+            content: '🥞';
+            top: 20%;
+            right: 15%;
+            font-size: 2.5em;
+            animation: float3 12s ease-in-out infinite;
+        }
+
+        .bg-decoration:nth-child(2) {
+            content: '🍪';
+            top: 60%;
+            left: 10%;
+            font-size: 2em;
+            animation: float4 14s ease-in-out infinite;
+        }
+
+        .bg-decoration:nth-child(3) {
+            content: '🥞';
+            top: 80%;
+            right: 25%;
+            font-size: 3.5em;
+            animation: float1 16s ease-in-out infinite;
+        }
+
+        .bg-decoration:nth-child(4) {
+            content: '🍪';
+            top: 35%;
+            left: 80%;
+            font-size: 2.2em;
+            animation: float2 11s ease-in-out infinite;
+        }
+
+        .bg-decoration:nth-child(5) {
+            content: '🥞';
+            top: 5%;
+            left: 60%;
+            font-size: 2.8em;
+            animation: float3 18s ease-in-out infinite;
+        }
+
+        .bg-decoration:nth-child(6) {
+            content: '🍪';
+            bottom: 30%;
+            left: 3%;
+            font-size: 2.3em;
+            animation: float4 13s ease-in-out infinite;
+        }
+
+        /* 背景火柴人装饰 */
+        .bg-stickman {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.04;
+        }
+
+        .bg-stickman:nth-child(7) {
+            top: 25%;
+            left: 25%;
+            animation: floatStickman1 20s ease-in-out infinite;
+        }
+
+        .bg-stickman:nth-child(8) {
+            bottom: 40%;
+            right: 30%;
+            animation: floatStickman2 22s ease-in-out infinite;
+        }
+
+        .bg-stickman:nth-child(9) {
+            top: 70%;
+            left: 70%;
+            animation: floatStickman3 24s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(-5deg); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            33% { transform: translateY(-10px) rotate(3deg) scale(1.02); }
+            66% { transform: translateY(-5px) rotate(-2deg) scale(0.98); }
+        }
+
+        @keyframes float4 {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-8px) rotate(-4deg) scale(1.01); }
+            50% { transform: translateY(-18px) rotate(2deg) scale(0.99); }
+            75% { transform: translateY(-12px) rotate(-1deg) scale(1.01); }
+        }
+
+        @keyframes floatStickman1 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-8px) translateX(3px) rotate(2deg); }
+            50% { transform: translateY(-15px) translateX(-2px) rotate(-1deg); }
+            75% { transform: translateY(-5px) translateX(4px) rotate(1deg); }
+        }
+
+        @keyframes floatStickman2 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            33% { transform: translateY(-12px) translateX(-4px) rotate(-2deg); }
+            66% { transform: translateY(-6px) translateX(2px) rotate(1deg); }
+        }
+
+        @keyframes floatStickman3 {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            20% { transform: translateY(-5px) translateX(2px) rotate(1deg); }
+            40% { transform: translateY(-10px) translateX(-3px) rotate(-1deg); }
+            60% { transform: translateY(-8px) translateX(1px) rotate(2deg); }
+            80% { transform: translateY(-3px) translateX(-1px) rotate(-1deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 40% 60%;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        /* 左侧面板样式 */
+        .left-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .left-title {
+            font-size: 1.8em;
+            color: #FF6B35;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .quotes-container {
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 15px;
+            background: #FFF9F0;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+
+        .quotes-scroll {
+            animation: scrollUp 60s linear infinite;
+            padding: 20px 0;
+        }
+
+        @keyframes scrollUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .quotes-container:hover .quotes-scroll {
+            animation-play-state: paused;
+        }
+
+        .quote-item {
+            background: white;
+            border-left: 4px solid #FF8C42;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            color: #333;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quote-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .quote-stickman {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        /* 右侧面板样式 */
+        .right-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .main-title {
+            font-size: 2.5em;
+            color: #FF6B35;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-shadow: 2px 2px 0px #FFE0B2;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            font-size: 1.3em;
+            color: #FF8C42;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #FF8C42;
+            border-radius: 15px;
+            font-size: 1.1em;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #FFFEF7;
+        }
+
+        .input-box:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 20px rgba(255, 140, 66, 0.4);
+            transform: scale(1.02);
+        }
+
+        .score-section {
+            margin-bottom: 25px;
+        }
+
+        .score-prompt {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .score-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .score-buttons {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+
+        .score-btn {
+            padding: 15px 8px;
+            background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .score-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5);
+        }
+
+        .score-btn.selected {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        .generate-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #FF6B35 0%, #FF5722 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.4em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+            margin-bottom: 15px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.6);
+            animation: none;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.5);
+        }
+
+        /* 卡片输出区域 */
+        .card-output {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .card-output.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-wrapper {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            border: 4px solid white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card-wrapper:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .card-stickman {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card-content {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card-score {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #FF6B35;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #FF8C42;
+        }
+
+        .card-footer {
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            border-top: 2px dashed #FF8C42;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+        }
+
+        /* 小火柴人SVG样式 */
+        .stickman {
+            width: 80px;
+            height: 80px;
+        }
+
+        .subtitle-stickman {
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration">🥞</div>
+    <div class="bg-decoration">🍪</div>
+    <div class="bg-decoration">🥞</div>
+    <div class="bg-decoration">🍪</div>
+    <div class="bg-decoration">🥞</div>
+    <div class="bg-decoration">🍪</div>
+    
+    <div class="bg-stickman">
+        <svg width="60" height="60" viewBox="0 0 100 100">
+            <circle cx="50" cy="25" r="12" fill="none" stroke="#FF8C42" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="37" x2="50" y2="60" stroke="#FF8C42" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="45" x2="38" y2="50" stroke="#FF8C42" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="45" x2="62" y2="50" stroke="#FF8C42" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="60" x2="42" y2="75" stroke="#FF8C42" stroke-width="2" opacity="0.6"/>
+            <line x1="50" y1="60" x2="58" y2="75" stroke="#FF8C42" stroke-width="2" opacity="0.6"/>
+            <circle cx="46" cy="22" r="1.5" fill="#FF8C42" opacity="0.6"/>
+            <circle cx="54" cy="22" r="1.5" fill="#FF8C42" opacity="0.6"/>
+            <path d="M 45 28 Q 50 26 55 28" fill="none" stroke="#FF8C42" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+    </div>
+    <div class="bg-stickman">
+        <svg width="50" height="50" viewBox="0 0 100 100">
+            <circle cx="50" cy="25" r="12" fill="none" stroke="#4A90E2" stroke-width="2" opacity="0.5"/>
+            <line x1="50" y1="37" x2="50" y2="60" stroke="#4A90E2" stroke-width="2" opacity="0.5"/>
+            <line x1="50" y1="45" x2="38" y2="50" stroke="#4A90E2" stroke-width="2" opacity="0.5"/>
+            <line x1="50" y1="45" x2="62" y2="50" stroke="#4A90E2" stroke-width="2" opacity="0.5"/>
+            <line x1="50" y1="60" x2="42" y2="75" stroke="#4A90E2" stroke-width="2" opacity="0.5"/>
+            <line x1="50" y1="60" x2="58" y2="75" stroke="#4A90E2" stroke-width="2" opacity="0.5"/>
+            <circle cx="46" cy="22" r="1.5" fill="#4A90E2" opacity="0.5"/>
+            <circle cx="54" cy="22" r="1.5" fill="#4A90E2" opacity="0.5"/>
+            <line x1="42" y1="30" x2="58" y2="30" stroke="#4A90E2" stroke-width="1.5" opacity="0.5"/>
+        </svg>
+    </div>
+    <div class="bg-stickman">
+        <svg width="55" height="55" viewBox="0 0 100 100">
+            <circle cx="50" cy="25" r="12" fill="none" stroke="#FF6B35" stroke-width="2" opacity="0.4"/>
+            <line x1="50" y1="37" x2="50" y2="60" stroke="#FF6B35" stroke-width="2" opacity="0.4"/>
+            <line x1="50" y1="45" x2="38" y2="50" stroke="#FF6B35" stroke-width="2" opacity="0.4"/>
+            <line x1="50" y1="45" x2="62" y2="50" stroke="#FF6B35" stroke-width="2" opacity="0.4"/>
+            <line x1="50" y1="60" x2="42" y2="75" stroke="#FF6B35" stroke-width="2" opacity="0.4"/>
+            <line x1="50" y1="60" x2="58" y2="75" stroke="#FF6B35" stroke-width="2" opacity="0.4"/>
+            <circle cx="46" cy="22" r="1.5" fill="#FF6B35" opacity="0.4"/>
+            <circle cx="54" cy="22" r="1.5" fill="#FF6B35" opacity="0.4"/>
+            <path d="M 42 32 Q 50 28 58 32" fill="none" stroke="#FF6B35" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <!-- 左侧面板：滚动语录 -->
+        <div class="left-panel">
+            <h2 class="left-title">📝 网友画饼实录</h2>
+            <div class="quotes-container">
+                <div class="quotes-scroll" id="quotesScroll">
+                    <!-- 语录将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧面板：交互区域 -->
+        <div class="right-panel">
+            <h1 class="main-title">今天你吃饼了嘛？</h1>
+            <div class="subtitle">
+                <span>打工人专属 · 画饼打分 + 吐槽解压</span>
+                <svg class="subtitle-stickman" viewBox="0 0 100 100">
+                    <circle cx="50" cy="25" r="12" fill="none" stroke="#333" stroke-width="3"/>
+                    <line x1="50" y1="37" x2="50" y2="60" stroke="#333" stroke-width="3"/>
+                    <line x1="50" y1="45" x2="35" y2="50" stroke="#333" stroke-width="3"/>
+                    <line x1="50" y1="45" x2="65" y2="50" stroke="#333" stroke-width="3"/>
+                    <line x1="50" y1="60" x2="40" y2="75" stroke="#333" stroke-width="3"/>
+                    <line x1="50" y1="60" x2="60" y2="75" stroke="#333" stroke-width="3"/>
+                    <circle cx="46" cy="22" r="1.5" fill="#333"/>
+                    <circle cx="54" cy="22" r="1.5" fill="#333"/>
+                    <path d="M 45 28 Q 50 26 55 28" fill="none" stroke="#333" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div class="input-section">
+                <div class="input-label">写下被领导画的饼</div>
+                <textarea class="input-box" id="userInput" placeholder="说说你被画了什么饼..."></textarea>
+            </div>
+
+            <div class="score-section">
+                <div class="score-prompt">点击下方，看看你今天被画到几分饱</div>
+                <div class="score-buttons">
+                    <button class="score-btn" onclick="selectScore(0)">0分<br>没吃饼😌</button>
+                    <button class="score-btn" onclick="selectScore(3)">3分<br>三分饱😐</button>
+                    <button class="score-btn" onclick="selectScore(5)">5分<br>五分饱😑</button>
+                    <button class="score-btn" onclick="selectScore(8)">8分<br>八分饱🤨</button>
+                    <button class="score-btn" onclick="selectScore(10)">10分<br>吃撑了🤮</button>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generateCard()">生成我的吃饼现场</button>
+            <button class="reset-btn" onclick="resetForm()">再来一条，我还能再吃</button>
+
+            <div class="card-output" id="cardOutput">
+                <div class="card-wrapper" id="cardWrapper">
+                    <div class="card-stickman" id="cardStickman"></div>
+                    <div class="card-content">
+                        <div class="card-score" id="cardScore"></div>
+                        <div class="card-text" id="cardText"></div>
+                    </div>
+                    <div class="card-footer">
+                        <p>— 来自一个打工人的真实吐槽 —</p>
+                        <p style="margin-top: 5px; font-size: 0.8em;">今天你吃饼了吗？</p>
+                    </div>
+                </div>
+                <button class="save-btn" onclick="saveCard()">点一下就存</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 25条经典画饼语录
+        const classicQuotes = [
+            "年轻人不要只看钱",
+            "平台比工资更重要", 
+            "未来可期",
+            "先苦后甜",
+            "把公司当成自己家",
+            "我们虽然给得少，但你学到的东西多啊",
+            "等你到了我这个位置，就知道现在都是为你好",
+            "公司不会亏待每一个努力的人",
+            "现在正是公司最艰难的时候，大家共渡难关",
+            "等融资下来，每个人发大红包",
+            "除了我，谁还会这么耐心带你？",
+            "外面大环境不好，在这里起码稳定",
+            "你对自己要求太低，要跳出舒适区",
+            "这点苦都吃不了，以后怎么做大事",
+            "我给你画的不是饼，是蓝图",
+            "我们是一家人，谈钱伤感情",
+            "年轻人要学会延迟满足",
+            "等公司上市，你就是元老",
+            "要有主人翁意识，把公司当成自己的事业",
+            "相信我，面包会有的，牛奶也会有的",
+            "现在AI时代，你出去能找到更好的吗？",
+            "我们正在准备B轮，到时候全员配股",
+            "今年虽然没有年终奖，但明年肯定翻倍",
+            "格局打开，不要只盯着眼前这点工资",
+            "你看隔壁公司都裁员了，我们至少还留着大家"
+        ];
+
+        // 小火柴人SVG模板
+        const stickmanTemplates = {
+            happy: `<svg class="stickman" viewBox="0 0 100 100">
+                <circle cx="50" cy="25" r="15" fill="none" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="40" x2="50" y2="65" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="30" y2="45" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="70" y2="45" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="35" y2="85" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="65" y2="85" stroke="#333" stroke-width="3"/>
+                <circle cx="45" cy="22" r="2" fill="#333"/>
+                <circle cx="55" cy="22" r="2" fill="#333"/>
+                <path d="M 42 30 Q 50 26 58 30" fill="none" stroke="#333" stroke-width="2"/>
+            </svg>`,
+            neutral: `<svg class="stickman" viewBox="0 0 100 100">
+                <circle cx="50" cy="25" r="15" fill="none" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="40" x2="50" y2="65" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="30" y2="50" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="70" y2="50" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="35" y2="85" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="65" y2="85" stroke="#333" stroke-width="3"/>
+                <circle cx="45" cy="22" r="2" fill="#333"/>
+                <circle cx="55" cy="22" r="2" fill="#333"/>
+                <line x1="42" y1="30" x2="58" y2="30" stroke="#333" stroke-width="2"/>
+            </svg>`,
+            confused: `<svg class="stickman" viewBox="0 0 100 100">
+                <circle cx="50" cy="25" r="15" fill="none" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="40" x2="50" y2="65" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="30" y2="55" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="70" y2="55" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="35" y2="85" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="65" y2="85" stroke="#333" stroke-width="3"/>
+                <line x1="42" y1="20" x2="48" y2="22" stroke="#333" stroke-width="2"/>
+                <line x1="52" y1="22" x2="58" y2="20" stroke="#333" stroke-width="2"/>
+                <circle cx="45" cy="24" r="2" fill="#333"/>
+                <circle cx="55" cy="24" r="2" fill="#333"/>
+                <path d="M 42 32 Q 50 28 58 32" fill="none" stroke="#333" stroke-width="2"/>
+            </svg>`,
+            annoyed: `<svg class="stickman" viewBox="0 0 100 100">
+                <circle cx="50" cy="25" r="15" fill="none" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="40" x2="50" y2="65" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="25" y2="50" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="75" y2="50" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="35" y2="85" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="65" y2="85" stroke="#333" stroke-width="3"/>
+                <line x1="42" y1="18" x2="48" y2="20" stroke="#333" stroke-width="2"/>
+                <line x1="52" y1="20" x2="58" y2="18" stroke="#333" stroke-width="2"/>
+                <circle cx="45" cy="24" r="2" fill="#333"/>
+                <circle cx="55" cy="24" r="2" fill="#333"/>
+                <path d="M 42 32 Q 50 35 58 32" fill="none" stroke="#333" stroke-width="2"/>
+            </svg>`,
+            sick: `<svg class="stickman" viewBox="0 0 100 100">
+                <circle cx="50" cy="25" r="15" fill="none" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="40" x2="50" y2="65" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="35" y2="60" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="50" x2="65" y2="60" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="35" y2="85" stroke="#333" stroke-width="3"/>
+                <line x1="50" y1="65" x2="65" y2="85" stroke="#333" stroke-width="3"/>
+                <line x1="42" y1="20" x2="48" y2="22" stroke="#333" stroke-width="2"/>
+                <line x1="52" y1="22" x2="58" y2="20" stroke="#333" stroke-width="2"/>
+                <circle cx="45" cy="24" r="2" fill="#333"/>
+                <circle cx="55" cy="24" r="2" fill="#333"/>
+                <path d="M 42 32 Q 50 35 58 32" fill="none" stroke="#333" stroke-width="2"/>
+                <circle cx="40" cy="18" r="2" fill="#4A90E2" opacity="0.7"/>
+                <circle cx="60" cy="18" r="2" fill="#4A90E2" opacity="0.7"/>
+            </svg>`
+        };
+
+        let currentScore = null;
+
+        // 初始化页面
+        function initPage() {
+            generateQuotesList();
+        }
+
+        // 生成滚动语录列表
+        function generateQuotesList() {
+            const quotesScroll = document.getElementById('quotesScroll');
+            
+            // 简约火柴人SVG模板（放大并更清晰）
+            const quoteStickman = `<svg class="quote-stickman" viewBox="0 0 100 100">
+                <circle cx="50" cy="25" r="12" fill="none" stroke="#FF8C42" stroke-width="3"/>
+                <line x1="50" y1="37" x2="50" y2="60" stroke="#FF8C42" stroke-width="3"/>
+                <line x1="50" y1="45" x2="38" y2="50" stroke="#FF8C42" stroke-width="3"/>
+                <line x1="50" y1="45" x2="62" y2="50" stroke="#FF8C42" stroke-width="3"/>
+                <line x1="50" y1="60" x2="42" y2="75" stroke="#FF8C42" stroke-width="3"/>
+                <line x1="50" y1="60" x2="58" y2="75" stroke="#FF8C42" stroke-width="3"/>
+                <circle cx="46" cy="22" r="2" fill="#FF8C42"/>
+                <circle cx="54" cy="22" r="2" fill="#FF8C42"/>
+                <path d="M 45 28 Q 50 26 55 28" fill="none" stroke="#FF8C42" stroke-width="2.5"/>
+            </svg>`;
+            
+            // 生成两遍语录实现无缝滚动
+            for (let i = 0; i < 2; i++) {
+                classicQuotes.forEach(quote => {
+                    const quoteItem = document.createElement('div');
+                    quoteItem.className = 'quote-item';
+                    quoteItem.innerHTML = `
+                        ${quoteStickman}
+                        <span>"${quote}"</span>
+                    `;
+                    quotesScroll.appendChild(quoteItem);
+                });
+            }
+        }
+        // 选择分数
+        function selectScore(score) {
+            currentScore = score;
+            
+            // 更新按钮样式
+            document.querySelectorAll('.score-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        // 生成卡片
+        function generateCard() {
+            const userInput = document.getElementById('userInput').value.trim();
+            
+            if (!userInput) {
+                alert('请先写下你被画的饼！😊');
+                return;
+            }
+            
+            if (currentScore === null) {
+                alert('请选择你的吃饼分数！🥞');
+                return;
+            }
+
+            // 显示卡片
+            const cardOutput = document.getElementById('cardOutput');
+            const cardStickman = document.getElementById('cardStickman');
+            const cardScore = document.getElementById('cardScore');
+            const cardText = document.getElementById('cardText');
+
+            // 根据分数选择小人表情和文案
+            const stickmanType = getStickmanType(currentScore);
+            const scoreText = getScoreText(currentScore);
+
+            cardStickman.innerHTML = stickmanTemplates[stickmanType];
+            cardScore.textContent = scoreText;
+            cardText.textContent = `"${userInput}"`;
+
+            cardOutput.classList.add('show');
+
+            // 提交到飞书（无感知）
+            submitToFeishu(userInput, currentScore);
+        }
+
+        // 根据分数获取小人类型
+        function getStickmanType(score) {
+            const typeMap = {
+                0: 'happy',      // 躺平
+                3: 'neutral',    // 期待
+                5: 'confused',   // 疑惑
+                8: 'annoyed',    // 摊手
+                10: 'sick'       // 晕倒
+            };
+            return typeMap[score] || 'neutral';
+        }
+
+        // 根据分数获取文案
+        function getScoreText(score) {
+            const textMap = {
+                0: '0分 没吃饼 😌',
+                3: '3分 三分饱 😐',
+                5: '5分 五分饱 😑',
+                8: '8分 八分饱 🤨',
+                10: '10分 吃撑了 🤮'
+            };
+            return textMap[score] || '未知分数';
+        }
+
+        // 重置表单
+        function resetForm() {
+            document.getElementById('userInput').value = '';
+            currentScore = null;
+            
+            // 清除按钮选中状态
+            document.querySelectorAll('.score-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // 隐藏卡片
+            document.getElementById('cardOutput').classList.remove('show');
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        // 保存卡片
+        function saveCard() {
+            // 使用html2canvas库来截图保存，这里提供简单的提示
+            alert('请长按或右键点击卡片区域，选择"保存图片"即可保存到本地 📸\n\n提示：也可以直接截图保存哦~');
+        }
+
+        // 提交到飞书（无感知）
+        function submitToFeishu(content, score) {
+            const now = new Date();
+            const timestamp = now.toLocaleString('zh-CN', { 
+                year: 'numeric', 
+                month: '2-digit', 
+                day: '2-digit', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            const data = {
+                "画饼内容": content,
+                "吃饼分数": score + "分",
+                "提交时间": timestamp,
+                "来源": "今天你吃饼了吗"
+            };
+
+            // 使用fetch发送数据，失败不影响用户体验
+            fetch('https://my.feishu.cn/base/VfJnbbTkoa2E4QssWoucgB4nnub?from=from_copylink', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            }).catch(() => {
+                // 静默处理错误，不影响用户体验
+                console.log('数据提交失败，但不影响正常使用');
+            });
+        }
+
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
